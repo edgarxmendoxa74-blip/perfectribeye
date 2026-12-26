@@ -1,7 +1,6 @@
 import React from 'react';
 import { MenuItem, CartItem } from '../types';
 import { useCategories } from '../hooks/useCategories';
-import { useSiteSettings } from '../hooks/useSiteSettings';
 import MenuItemCard from './MenuItemCard';
 
 // Preload images for better performance
@@ -23,7 +22,6 @@ interface MenuProps {
 
 const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuantity }) => {
   const { categories } = useCategories();
-  const { siteSettings } = useSiteSettings();
   const [activeCategory, setActiveCategory] = React.useState('hot-coffee');
 
   // Preload images when menu items change
@@ -73,15 +71,6 @@ const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuan
   return (
     <>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-white mb-4 tracking-wide">
-          Our <span className="text-red-500">Premium</span> Menu
-        </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto">
-          {siteSettings?.site_description || 'Premium Steaks & Ribeye - The Perfect Ribeye PH'}
-        </p>
-      </div>
-
       {categories.map((category) => {
         const categoryItems = menuItems.filter(item => item.category === category.id);
         

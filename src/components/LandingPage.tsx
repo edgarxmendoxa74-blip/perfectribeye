@@ -14,33 +14,7 @@ const LandingPage: React.FC = () => {
       description: 'Experience restaurant-quality steaks delivered fresh to your doorstep',
       showCTA: true,
     },
-    {
-      id: 'nationwide',
-      bgImage: '/hero-bg-2.jpg',
-      badge: '🇵🇭 Nationwide Delivery',
-      title: 'We Supply Imported Steaks',
-      subtitle: 'LUZON • VISAYAS • MINDANAO',
-      description: 'Premium beef cuts delivered anywhere in the Philippines',
-      showCTA: false,
-    },
-    {
-      id: 'precision',
-      bgImage: '/hero-bg-3.jpg',
-      badge: '⭐ Premium Quality',
-      title: 'Handled with Precision',
-      subtitle: '',
-      description: "Delivering steaks worthy of the world's best kitchens",
-      showCTA: false,
-    },
-    {
-      id: 'trusted',
-      bgImage: '/hero-bg-2.jpg',
-      badge: '👨‍🍳 Professional Grade',
-      title: 'Trusted by Chefs',
-      subtitle: 'Chosen by Professionals',
-      description: 'Join hundreds of restaurants and home cooks who trust our premium quality',
-      showCTA: false,
-    },
+
   ];
 
   // Use Intersection Observer for better scroll detection

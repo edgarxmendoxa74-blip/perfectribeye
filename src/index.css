@@ -121,21 +121,12 @@ img {
   animation: marquee 20s linear infinite;
 }
 
-/* Smooth scroll behavior with scroll-snap */
+/* Smooth behavior for intentional in-page navigation */
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
 }
 
-/* Individual landing sections - full screen height with snap */
 .landing-section {
   min-height: 100vh;
-  min-height: 100dvh; /* Dynamic viewport height for mobile */
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-}
-
-/* Smooth transitions for all elements */
-* {
-  scroll-behavior: smooth;
+  min-height: 100dvh;
 }

@@ -49,8 +49,7 @@ INSERT INTO categories (id, name, icon, sort_order, active) VALUES
   ('australian-striploin', 'Australian Marbled Striploin', '🥩', 2, true),
   ('australian-ribeye', 'Australian Ribeye', '🇦🇺', 3, true),
   ('japanese-wagyu', 'Japanese Wagyu', '🇯🇵', 4, true),
-  ('usda-ribeye', 'USDA / USA Ribeye', '🇺🇸', 5, true),
-  ('wagyu-cubes', 'Wagyu Cubes', '🎲', 6, true);
+  ('usda-ribeye', 'USDA / USA Ribeye', '🇺🇸', 5, true);
 
 -- ==============================================================================
 -- MENU ITEMS TABLE
@@ -202,7 +201,7 @@ VALUES (
   'menu-images',
   'menu-images',
   true,
-  5242880,
+  2097152,
   ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 )
 ON CONFLICT (id) DO UPDATE SET public = true;
@@ -243,59 +242,18 @@ BEGIN
 END $$;
 
 -- ==============================================================================
--- SEED STEAK MENU ITEMS (Organized by Category, Price Low to High)
--- ==============================================================================
-
--- 1. AUSTRALIAN BEEF
+-- UPDATED MENU ITEMS
 INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('AUS Marbled Ribeye', 'Premium Australian marbled ribeye steak with excellent fat distribution. Rich, buttery flavor perfect for grilling. Sold per kilo.', 1450.00, 'australian-beef', true, true, '/s4.jpg');
-
--- 2. AUSTRALIAN MARBLED STRIPLOIN
-INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('AUS Marbled Striploin', 'Premium Australian marbled striploin cut. Tender and flavorful with beautiful marbling throughout. Sold per kilo.', 1450.00, 'australian-striploin', true, true, '/s1.jpg');
-
--- 3. AUSTRALIAN RIBEYE
-INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('AUS Marbled Ribeye', 'Premium Australian marbled ribeye with excellent marbling. Juicy and flavorful, perfect for any cooking method. Sold per kilo.', 1450.00, 'australian-ribeye', true, true, '/s4.jpg'),
-  ('AUS Giant Marbled Ribeye', 'Extra-large Australian marbled ribeye cut. Perfect for sharing or special occasions. Premium quality with exceptional marbling. Sold per kilo.', 1450.00, 'australian-ribeye', true, true, '/s6.jpg'),
-  ('AUS Artisan Ribeye', 'Artisan-grade Australian ribeye, hand-selected for superior quality. Exceptional tenderness and rich beef flavor. Sold per kilo.', 1650.00, 'australian-ribeye', false, true, '/s2.jpg'),
-  ('Premium Australian Ribeye', 'Top-tier Australian ribeye with wagyu-level marbling. The ultimate steak experience with melt-in-your-mouth texture. Sold per kilo.', 1999.00, 'australian-ribeye', true, true, '/s8.jpg');
-
--- 4. JAPANESE WAGYU
-INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('Japanese Wagyu Cubes', 'Authentic Japanese Wagyu beef cubes. Incredibly marbled with signature buttery texture. Perfect for sukiyaki, yakiniku, or pan-searing. Sold per kilo.', 1250.00, 'japanese-wagyu', true, true, '/s3.jpg');
-
--- 5. USDA / USA RIBEYE
-INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('All Grilled Ribeye', 'Classic USDA grilled ribeye, perfect char and seasoning. A steakhouse favorite at home. Sold per kilo.', 1399.00, 'usda-ribeye', false, true, '/s5.jpg'),
-  ('USDA Ribeye (High Quality)', 'High quality USDA ribeye with excellent fat content. Rich, beefy flavor with perfect marbling. Sold per kilo.', 1399.00, 'usda-ribeye', true, true, '/s7.jpg'),
-  ('USDA Tender Ribeye', 'USDA certified tender ribeye, known for its exceptional tenderness and juicy flavor. A customer favorite. Sold per kilo.', 1399.00, 'usda-ribeye', true, true, '/s7.jpg'),
-  ('USA Ribeye (Mighty Cuts)', 'Premium USA ribeye with mighty large portions. Thick cuts with impressive marbling and bold American beef flavor. Sold per kilo.', 1450.00, 'usda-ribeye', false, true, '/s6.jpg'),
-  ('USA Ribeye', 'Premium USA ribeye with artisan-level quality. Hand-selected for optimal flavor and tenderness. Sold per kilo.', 1650.00, 'usda-ribeye', false, true, '/s2.jpg'),
-  ('USA Ribeye (Wagyu Cuts)', 'Premium USA ribeye featuring wagyu-style cuts. Exceptional marbling rivaling true wagyu beef. Sold per kilo.', 1999.00, 'usda-ribeye', true, true, '/s8.jpg');
-
--- 6. WAGYU CUBES
-INSERT INTO menu_items (name, description, base_price, category, popular, available, image_url) VALUES
-  ('Japanese Wagyu Cubes', 'Premium Japanese Wagyu beef cut into perfect cubes. Ideal for hot pot, stir-fry, or teppanyaki. Exceptional marbling and melt-in-your-mouth texture. Sold per kilo.', 1250.00, 'wagyu-cubes', true, true, '/s3.jpg');
-
--- ==============================================================================
--- OPTIONAL SEED: SAMPLE VARIATIONS & ADD-ONS FOR RIBEYE STEAKS
--- ==============================================================================
--- Add thickness / weight variations to AUS Marbled Ribeye
-INSERT INTO variations (menu_item_id, name, price)
-SELECT id, '500g Cut', 0.00 FROM menu_items WHERE name = 'AUS Marbled Ribeye' AND category = 'australian-ribeye' LIMIT 1;
-
-INSERT INTO variations (menu_item_id, name, price)
-SELECT id, '1kg Cut', 0.00 FROM menu_items WHERE name = 'AUS Marbled Ribeye' AND category = 'australian-ribeye' LIMIT 1;
-
--- Add butter / sauce add-ons to Australian Ribeye
-INSERT INTO add_ons (menu_item_id, name, price, category)
-SELECT id, 'Truffle Butter', 120.00, 'Butter' FROM menu_items WHERE name = 'AUS Marbled Ribeye' AND category = 'australian-ribeye' LIMIT 1;
-
-INSERT INTO add_ons (menu_item_id, name, price, category)
-SELECT id, 'Red Wine Demi-Glace Sauce', 95.00, 'Sauces' FROM menu_items WHERE name = 'AUS Marbled Ribeye' AND category = 'australian-ribeye' LIMIT 1;
-
--- ==============================================================================
+  ('AUS Marbled Ribeye', 'Meltique. Premium Australian marbled ribeye steak with excellent fat distribution. Rich, buttery flavor perfect for grilling. Sold per kilo.', 1560, 'australian-beef', false, true, '/s4.jpg'),
+  ('AUS T-bone Steak', '4 pcs per kilo. T-bone Steak. Buttery, beefy, juicy.', 1499, 'australian-beef', false, true, '/s6.jpg'),
+  ('AUS Golden Premium Ribeye', 'Premium Meltique-beef. Very beefy taste and tender!', 2499, 'australian-beef', false, true, '/s8.jpg'),
+  ('AUS Marbled Striploin', 'Meltique. Premium Australian marbled striploin cut. Tender and flavorful with beautiful marbling throughout. Sold per kilo.', 1450, 'australian-striploin', true, true, '/s1.jpg'),
+  ('AUS Giant Marbled Ribeye', 'Meltique. Extra-large Australian marbled ribeye cut. Perfect for sharing or special occasions. Premium quality with exceptional marbling. Sold per kilo.', 1560, 'australian-ribeye', true, true, '/s6.jpg'),
+  ('AUS Artisan Ribeye', 'Artisan-grade Australian ribeye, hand-selected for superior quality. Exceptional tenderness and rich beef flavor. Sold per kilo.', 1650, 'australian-ribeye', false, false, '/s2.jpg'),
+  ('Japanese Wagyu Cubes', 'Authentic Japanese Wagyu beef cubes. Incredibly marbled with signature buttery texture. Perfect for sukiyaki, yakiniku, or pan-searing. Sold per kilo.', 1360, 'japanese-wagyu', true, true, '/s3.jpg'),
+  ('USDA Giant Tender Ribeye', 'High quality USDA ribeye with excellent fat content. Rich, beefy flavor with perfect marbling. Sold per kilo.', 1588, 'usda-ribeye', true, true, '/s7.jpg'),
+  ('USDA Tender Ribeye', 'USDA certified tender ribeye, known for its exceptional tenderness and juicy flavor. A customer favorite. Sold per kilo.', 1588, 'usda-ribeye', true, true, '/s7.jpg'),
+  ('USDA the perfect ribeye ANGUS', 'Our signature ribeye. Best of the best. Sold per 500g per pack.', 1900, 'usda-ribeye', true, true, '/s8.jpg');
 -- 9. GRANT PERMISSIONS TO ANON AND AUTHENTICATED ROLES (Fixes 401 / 42501 permission denied)
 -- ==============================================================================
 GRANT USAGE ON SCHEMA public TO anon, authenticated;

@@ -71,10 +71,10 @@ export const useImageUpload = () => {
         throw new Error('Please upload a valid image file (JPEG, PNG, WebP, or GIF)');
       }
 
-      // Validate file size (up to 10MB on Cloudinary)
-      const maxSize = 10 * 1024 * 1024;
+      // Keep uploads small to reduce storage usage across providers.
+      const maxSize = 2 * 1024 * 1024;
       if (file.size > maxSize) {
-        throw new Error('Image size must be less than 10MB');
+        throw new Error('Image size must be 2 MB or smaller');
       }
 
       // Use Cloudinary if configured (zero Supabase egress!)
